@@ -1,9 +1,11 @@
-package br.com.rafael.livro.service;
+package br.com.rafael.livro.serviceAPI;
 
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ConvertDados implements IConvertDados{
 
@@ -11,7 +13,13 @@ public class ConvertDados implements IConvertDados{
 
     @Override
     public <T> T obterDados(String json, Class<T> classe) {
-        return mapper.readValue(json, classe);
+        JsonNode raiz = mapper.readTree(json);
+        JsonNode items = raiz.get("items");
+
+        Map<String, Object> dados = new HashMap<>();
+        dados.put("livros", items);
+
+        return mapper.convertValue(dados, classe);
     }
 
     @Override

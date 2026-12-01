@@ -2,6 +2,7 @@ package br.com.rafael.livro.models.clas;
 
 import br.com.rafael.livro.models.records.AutorDTO;
 import br.com.rafael.livro.models.records.LivrosDTO;
+import br.com.rafael.livro.repository.AutorRepository;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -11,21 +12,27 @@ public class Autor {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Transient
-    private List<LivrosDTO> livrosAutor;
+    private String nome;
+
+    @ManyToMany(mappedBy = "autores")
+    private List<Livros> livrosAutor;
 
     public Long getId() {
         return id;
     }
 
-    public List<LivrosDTO> getLivrosAutor() {
+    public List<Livros> getLivrosAutor() {
         return livrosAutor;
     }
 
     public Autor() {
     }
 
-    public Autor(AutorDTO autor) {
-        this.livrosAutor = autor.livros();
+    public Autor(String nome, AutorDTO autor) {
+        this.nome = nome;
+        this.livrosAutor = autor.livros()
+                .stream()
+                .map(Livros::new)
+                .toList();
     }
 }

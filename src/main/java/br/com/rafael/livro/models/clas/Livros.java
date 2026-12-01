@@ -1,9 +1,12 @@
 package br.com.rafael.livro.models.clas;
 
-import br.com.rafael.livro.models.records.ImagemCapaDTO;
+import br.com.rafael.livro.models.records.AutorDTO;
 import br.com.rafael.livro.models.records.LivrosDTO;
+import br.com.rafael.livro.serviceAPI.ConsumoApi;
+import br.com.rafael.livro.serviceAPI.ConvertDados;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -16,11 +19,17 @@ public class Livros {
     private String id_api;
     private String titulo;
     private String editora;
-    private List<String> autores;
+    @ManyToMany
+    @JoinTable(
+            name = "livros_autores",
+            joinColumns = @JoinColumn(name = "livro_id"),
+            inverseJoinColumns = @JoinColumn(name = "autor_id"))
+    private List<Autor> autores;
     private String lancamento;
+    @Column(columnDefinition = "TEXT")
     private String descricao;
     private Integer paginas;
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     private List<String> genero;
     private String capa;
 
@@ -36,7 +45,7 @@ public class Livros {
         return editora;
     }
 
-    public List<String> getAutores() {
+    public List<Autor> getAutores() {
         return autores;
     }
 
@@ -63,6 +72,7 @@ public class Livros {
     public Livros(LivrosDTO livrosDTO) {
         this.id_api = livrosDTO.id();
         this.titulo = livrosDTO.volumeInfo().titulo();
+        this.autores = buscarAutor(livrosDTO.volumeInfo().autores());
         this.editora = livrosDTO.volumeInfo().editora();
         this.lancamento = livrosDTO.volumeInfo().lancamento();
         this.descricao = livrosDTO.volumeInfo().descricao();
@@ -72,6 +82,21 @@ public class Livros {
     }
 
     public Livros() {
+    }
+    @Transient
+    private ConsumoApi consumo = new ConsumoApi();
+    @Transient
+    private ConvertDados conversor = new ConvertDados();
+    private List<Autor> buscarAutor(List<String> autores){
+        List<Autor> autors = new ArrayList<>();
+        for (int i = 0; i < autores.size(); i++) {
+            String pesquisa = "https://www.googleapis.com/books/v1/volumes?q=inauthor:" + autores.get(i).replace(" ", "+") + "&key=AIzaSyAlwLWRAnGOQmHxSBVDPkezG2nrbCO4e_I";
+            var json = consumo.obterDados(pesquisa);
+            AutorDTO autorDTO = conversor.obterDados(json, AutorDTO.class);
+            Autor autor = new Autor(autores.get(i), autorDTO);
+            autors.add(autor);
+        }
+        return autors;
     }
 
     @Override

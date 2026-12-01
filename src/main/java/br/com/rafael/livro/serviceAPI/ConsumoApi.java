@@ -1,4 +1,4 @@
-package br.com.rafael.livro.service;
+package br.com.rafael.livro.serviceAPI;
 
 import java.io.IOException;
 import java.net.URI;

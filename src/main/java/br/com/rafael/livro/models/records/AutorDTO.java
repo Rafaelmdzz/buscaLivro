@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonAlias;
 import java.util.List;
 
 public record AutorDTO(
-        @JsonAlias("volumeInfo") List<LivrosDTO> livros
+        @JsonAlias("volumeInfo")
+        List<LivrosDTO> livros
         ) {
 }

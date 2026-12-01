@@ -1,12 +1,14 @@
 package br.com.rafael.livro.principal;
 
+import br.com.rafael.livro.models.clas.Autor;
 import br.com.rafael.livro.models.clas.Livros;
 import br.com.rafael.livro.models.records.AutorDTO;
 import br.com.rafael.livro.models.records.LivrosDTO;
-import br.com.rafael.livro.service.ConsumoApi;
-import br.com.rafael.livro.service.ConvertDados;
+import br.com.rafael.livro.repository.AutorRepository;
+import br.com.rafael.livro.repository.LivroRepository;
+import br.com.rafael.livro.serviceAPI.ConsumoApi;
+import br.com.rafael.livro.serviceAPI.ConvertDados;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -18,6 +20,14 @@ public class Principal {
     private final String ENDERECO = "https://www.googleapis.com/books/v1/volumes?q=";
     private final String API_KEY = "&key=AIzaSyAlwLWRAnGOQmHxSBVDPkezG2nrbCO4e_I";
 
+    private LivroRepository livroRepositorio;
+    private AutorRepository autorRepositorio;
+
+    public Principal(LivroRepository repositorioLivro, AutorRepository repositorioAutor) {
+        this.livroRepositorio = repositorioLivro;
+        this.autorRepositorio = repositorioAutor;
+    }
+
     public void exibirmenu(){
         var json = " ";
 
@@ -26,7 +36,7 @@ public class Principal {
         while ( escolha != 0){
             System.out.printf("""
                     Oque gostaria de fazer?
-                    1- Pesquisar um livro
+                    1- Fazer Pesquisa
                     2- Ver livros guardados
                     3- Sair
                     """);
@@ -69,15 +79,21 @@ public class Principal {
                                     """);
                             int salvar = scanner.nextInt();
                             if (salvar != 0){
-
+                                salvar -= 1;
+                                Livros livroSalvo = new Livros(respostaApi.get(salvar));
+                                livroRepositorio.save(livroSalvo);
+                                System.out.println("Livro salvo corretamente!");
                             }
-                        } else if (escolha == 2) {
-                            System.out.print("digite o nome do livro: ");
+                        } else if (escPesquisa == 2) {
+                            System.out.print("digite o nome do autor: ");
                             String autorPesquisa = scanner.nextLine();
+                            autorPesquisa = scanner.nextLine();
                             json = consumo.obterDados(ENDERECO + "q=inauthor:" + autorPesquisa.replace(" ", "+") + API_KEY);
-                            AutorDTO autor = conversor.obterDados(json, AutorDTO.class);
+                            AutorDTO autorDTO = conversor.obterDados(json, AutorDTO.class);
                             System.out.println("Autor:" + autorPesquisa);
-                            autor.livros().forEach(l -> System.out.printf("""
+
+                            for (int i = 0; i < autorDTO.livros().size(); i++) {
+                                System.out.printf("""
                                     
                                     Resposta numero %d
                                         
@@ -85,10 +101,34 @@ public class Principal {
                                         Editora: %s
                                         Autor: %s
                                         Numero de paginas: %d
-                                    """, l.volumeInfo().titulo(),l.volumeInfo().editora(), l.volumeInfo().autores(), l.volumeInfo().paginas()));
+                                    """, i + 1 , autorDTO.livros().get(i).volumeInfo().titulo(), autorDTO.livros().get(i).volumeInfo().editora(), autorDTO.livros().get(i).volumeInfo().autores(), autorDTO.livros().get(i).volumeInfo().paginas());
+
+                            }
+
+                            System.out.printf("""
+                                    Salvar autor?
+                                    0- não salvar nenhum
+                                    1- Salvar
+                                    """);
+
+                            int salvar = scanner.nextInt();
+                            System.out.println("Opção selecionada: " + salvar);
+
+                            if (salvar != 0){
+                                System.out.println("Entrou no IF");
+                                Autor autor = new Autor(autorPesquisa, autorDTO);
+
+                                System.out.println("Autor criado: " + autor);
+                                autorRepositorio.save(autor);
+
+                                System.out.println("Autor salvo corretamente!");
+                                System.out.println("Livro salvo corretamente!");
+                            }
                         }
                         break;
                     case 2:
+                        List<Livros> livrosSalvos = livroRepositorio.findAll();
+                        livrosSalvos.forEach(System.out::println);
                         break;
                     case 3:
                         break;
