@@ -6,8 +6,10 @@ import br.com.rafael.livro.models.records.AutorDTO;
 import br.com.rafael.livro.models.records.LivrosDTO;
 import br.com.rafael.livro.repository.AutorRepository;
 import br.com.rafael.livro.repository.LivroRepository;
+import br.com.rafael.livro.repository.Servicos;
 import br.com.rafael.livro.serviceAPI.ConsumoApi;
 import br.com.rafael.livro.serviceAPI.ConvertDados;
+import br.com.rafael.livro.serviceRepo.AutorService;
 
 import java.util.List;
 import java.util.Scanner;
@@ -16,6 +18,7 @@ public class Principal {
     private Scanner scanner = new Scanner(System.in);
     private ConsumoApi consumo = new ConsumoApi();
     private ConvertDados conversor = new ConvertDados();
+    AutorService autorService = Servicos.getService(AutorService.class);
 
     private final String ENDERECO = "https://www.googleapis.com/books/v1/volumes?q=";
     private final String API_KEY = "&key=AIzaSyAlwLWRAnGOQmHxSBVDPkezG2nrbCO4e_I";
@@ -118,8 +121,8 @@ public class Principal {
                                 System.out.println("Entrou no IF");
                                 Autor autor = new Autor(autorPesquisa, autorDTO);
 
-                                System.out.println("Autor criado: " + autor);
-                                autorRepositorio.save(autor);
+//                                System.out.println("Autor criado: " + autor);
+//                                autorService.buscarOuSalvar(autor);;
 
                                 System.out.println("Autor salvo corretamente!");
                                 System.out.println("Livro salvo corretamente!");

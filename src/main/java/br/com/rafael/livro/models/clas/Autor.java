@@ -11,28 +11,24 @@ public class Autor {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String nome;
-
-    @ManyToMany(mappedBy = "autores")
-    private List<Livros> livrosAutor;
 
     public Long getId() {
         return id;
     }
 
-    public List<Livros> getLivrosAutor() {
-        return livrosAutor;
-    }
-
     public Autor() {
     }
 
-    public Autor(String nome, AutorDTO autor) {
+    public Autor(String nome) {
         this.nome = nome;
-        this.livrosAutor = autor.livros()
-                .stream()
-                .map(Livros::new)
-                .toList();
     }
+
+//    public Autor(String nome, AutorDTO autor) {
+//        this.nome = nome;
+//        this.livrosAutor = autor.livros()
+//                .stream()
+//                .map(Livros::new)
+//                .toList();
+//    }
 }
