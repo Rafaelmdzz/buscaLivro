@@ -119,7 +119,7 @@ public class Principal {
 
                             if (salvar != 0){
                                 System.out.println("Entrou no IF");
-                                Autor autor = new Autor(autorPesquisa, autorDTO);
+//                                Autor autor = new Autor(autorPesquisa, autorDTO);
 
 //                                System.out.println("Autor criado: " + autor);
 //                                autorService.buscarOuSalvar(autor);;

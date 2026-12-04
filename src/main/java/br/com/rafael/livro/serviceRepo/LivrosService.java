@@ -1,38 +1,56 @@
-//package br.com.rafael.livro.serviceRepo;
-//
-//import br.com.rafael.livro.models.clas.Livros;
-//import br.com.rafael.livro.repository.LivroRepository;
-//import br.com.rafael.livro.models.records.LivrosDTO;
-//import br.com.rafael.livro.serviceAPI.ConsumoApi;
-//import br.com.rafael.livro.serviceAPI.ConvertDados;
-//import org.springframework.stereotype.Service;
-//
-//@Service
-//public class LivrosService {
-//
-//    private final LivroRepository repository;
-//
-//    public LivrosService(LivroRepository repository) {
-//        this.repository = repository;
-//    }
-//
-//    public Livros buscarOuSalvar(String nome) {
-//        return repository.findByNomeIgnoreCase(nome)
-//                .orElseGet(() -> repository.save(buscaAutor(nome)));
-//    }
-//
-//    public static Livros buscaAutor(String nome){
-//
-//        ConsumoApi consumo = new ConsumoApi();
-//        ConvertDados conversor = new ConvertDados();
-//
-//        final String ENDERECO = "https://www.googleapis.com/books/v1/volumes?q=inauthor:";
-//        final String API_KEY = "&key=AIzaSyAlwLWRAnGOQmHxSBVDPkezG2nrbCO4e_I";
-//
-//        var json = consumo.obterDados(ENDERECO + nome.replace(" ", "+") + API_KEY);
-//        LivrosDTO livrosDTO = conversor.obterDados(json, LivrosDTO.class);
-//        Livros livros = new Livros(livrosDTO);
-//        return livros;
-//    }
-//
-//}
+package br.com.rafael.livro.serviceRepo;
+
+import br.com.rafael.livro.models.clas.Autor;
+import br.com.rafael.livro.models.clas.Livros;
+import br.com.rafael.livro.repository.AutorRepository;
+import br.com.rafael.livro.repository.LivroRepository;
+import br.com.rafael.livro.models.records.LivrosDTO;
+import br.com.rafael.livro.serviceAPI.ConsumoApi;
+import br.com.rafael.livro.serviceAPI.ConvertDados;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Scanner;
+
+@Service
+public class LivrosService {
+
+    private final AutorRepository repository;
+
+    public LivrosService(AutorRepository repository) {
+        this.repository = repository;
+    }
+
+    public static Livros buscaListaLivro(String nome){
+        Scanner scanner = new Scanner(System.in);
+
+        ConsumoApi consumo = new ConsumoApi();
+        ConvertDados conversor = new ConvertDados();
+
+        final String ENDERECO = "https://www.googleapis.com/books/v1/volumes?q=:";
+        final String API_KEY = "&key=AIzaSyAlwLWRAnGOQmHxSBVDPkezG2nrbCO4e_I";
+
+        var json = consumo.obterDados(ENDERECO + nome.replace(" ", "+") + API_KEY);
+        List<LivrosDTO> listLivrosDTO = conversor.obterListaDados(json, LivrosDTO.class);
+        for (int i = 0; i < listLivrosDTO.size(); i++) {
+            System.out.println(i + 1);
+            System.out.println(listLivrosDTO.get(i));
+        }
+
+        System.out.println("""
+                se desejar salvar algum livro digite o numero do livro
+                0- não salvar 
+                """);
+        int escolha = scanner.nextInt();
+
+        if (escolha != 0){
+            repos
+        }
+        return livros;
+    }
+
+    public Autor buscarOuSalvar(String nome) {
+        return repository.findByNomeIgnoreCase(nome)
+                .orElseGet(() -> repository.save(nome)));
+    }
+}
