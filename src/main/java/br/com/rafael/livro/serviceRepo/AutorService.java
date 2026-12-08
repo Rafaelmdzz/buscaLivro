@@ -7,6 +7,8 @@ import br.com.rafael.livro.serviceAPI.ConsumoApi;
 import br.com.rafael.livro.serviceAPI.ConvertDados;
 import org.springframework.stereotype.Service;
 
+import java.util.Scanner;
+
 @Service
 public class AutorService {
 
@@ -16,12 +18,8 @@ public class AutorService {
         this.repository = repository;
     }
 
-    public Autor buscarOuSalvar(String nome) {
-        return repository.findByNomeIgnoreCase(nome)
-                .orElseGet(() -> repository.save(buscaAutor(nome)));
-    }
-
-    public static Autor buscaAutor(String nome){
+    public Autor buscaAutor(String nome){
+        Scanner scanner = new Scanner(System.in);
 
         ConsumoApi consumo = new ConsumoApi();
         ConvertDados conversor = new ConvertDados();
@@ -31,8 +29,33 @@ public class AutorService {
 
         var json = consumo.obterDados(ENDERECO + nome.replace(" ", "+") + API_KEY);
         AutorDTO autorDTO = conversor.obterDados(json, AutorDTO.class);
-        Autor autor = new Autor(nome);
+        System.out.println(nome);
+        System.out.println(autorDTO.livros());
+
+        System.out.println("""
+                gostaria de salvar o Autor no banco?
+                1- Salvar
+                2- não salvar 
+                """);
+        int escolha = scanner.nextInt();
+
+        if (escolha == 1){
+            Autor autor = new Autor(nome);
+            repository.save(autor);
+            System.out.println("Autor salvo");
+        }else {
+            System.out.println("nenhum altor foi salvo");
+        }
+
+
+
+        Autor autor = new Autor(nome, autorDTO);
         return autor;
+    }
+
+    public Autor buscarOuSalvar(String nome) {
+        return repository.findByNomeIgnoreCase(nome)
+                .orElseGet(() -> repository.save(buscaAutor(nome)));
     }
 
 }

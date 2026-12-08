@@ -24,11 +24,11 @@ public class Autor {
         this.nome = nome;
     }
 
-//    public Autor(String nome, AutorDTO autor) {
-//        this.nome = nome;
+    public Autor(String nome, AutorDTO autor) {
+        this.nome = nome;
+    }
+}
 //        this.livrosAutor = autor.livros()
 //                .stream()
 //                .map(Livros::new)
 //                .toList();
-//    }
-}

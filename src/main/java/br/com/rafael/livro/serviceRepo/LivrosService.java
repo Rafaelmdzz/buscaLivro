@@ -1,8 +1,5 @@
 package br.com.rafael.livro.serviceRepo;
-
-import br.com.rafael.livro.models.clas.Autor;
 import br.com.rafael.livro.models.clas.Livros;
-import br.com.rafael.livro.repository.AutorRepository;
 import br.com.rafael.livro.repository.LivroRepository;
 import br.com.rafael.livro.models.records.LivrosDTO;
 import br.com.rafael.livro.serviceAPI.ConsumoApi;
@@ -15,13 +12,13 @@ import java.util.Scanner;
 @Service
 public class LivrosService {
 
-    private final AutorRepository repository;
+    private final LivroRepository repository;
 
-    public LivrosService(AutorRepository repository) {
+    public LivrosService(LivroRepository repository) {
         this.repository = repository;
     }
 
-    public static Livros buscaListaLivro(String nome){
+    public void buscaListaLivro(String nome){
         Scanner scanner = new Scanner(System.in);
 
         ConsumoApi consumo = new ConsumoApi();
@@ -44,13 +41,18 @@ public class LivrosService {
         int escolha = scanner.nextInt();
 
         if (escolha != 0){
-            repos
+            escolha--;
+            Livros livro = new Livros(listLivrosDTO.get(escolha));
+            buscarOuSalvar(livro);
+            System.out.println("Livro salvo com sucesso");
+            System.out.println(livro);
+        }else {
+            System.out.println("Nenhum livro salvo");
         }
-        return livros;
     }
 
-    public Autor buscarOuSalvar(String nome) {
-        return repository.findByNomeIgnoreCase(nome)
-                .orElseGet(() -> repository.save(nome)));
+    public Livros buscarOuSalvar(Livros livroBusca) {
+        return repository.findByTituloIgnoreCase(livroBusca.getTitulo())
+                .orElseGet(() -> repository.save(livroBusca));
     }
 }
