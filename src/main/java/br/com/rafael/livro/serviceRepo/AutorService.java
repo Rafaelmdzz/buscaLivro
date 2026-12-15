@@ -40,8 +40,7 @@ public class AutorService {
         int escolha = scanner.nextInt();
 
         if (escolha == 1){
-            Autor autor = new Autor(nome);
-            repository.save(autor);
+            buscarOuSalvar(nome);
             System.out.println("Autor salvo");
         }else {
             System.out.println("nenhum altor foi salvo");
@@ -55,7 +54,6 @@ public class AutorService {
 
     public Autor buscarOuSalvar(String nome) {
         return repository.findByNomeIgnoreCase(nome)
-                .orElseGet(() -> repository.save(buscaAutor(nome)));
+                .orElseGet(() -> repository.save(new Autor(nome)));
     }
-
 }

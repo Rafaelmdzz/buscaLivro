@@ -106,8 +106,20 @@ public class Principal {
                         }
                         break;
                     case 2:
-                        List<Livros> livrosSalvos = livroRepositorio.findAll();
-                        livrosSalvos.forEach(System.out::println);
+
+                        System.out.println("""
+                                1- Pesquisar por nome
+                                2- Listar todos
+                                """);
+                        int decisao = scanner.nextInt();
+                        if (decisao == 1){
+                            System.out.print("Digite o nome do livro: ");
+                            var nomeDoLivro = scanner.nextLine();
+
+                        }
+
+//                        List<Livros> livrosSalvos = livroRepositorio.findAll();
+//                        livrosSalvos.forEach(System.out::println);
                         break;
                     case 3:
                         break;
