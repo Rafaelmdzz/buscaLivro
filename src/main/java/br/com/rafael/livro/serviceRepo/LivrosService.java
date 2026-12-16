@@ -7,6 +7,7 @@ import br.com.rafael.livro.serviceAPI.ConvertDados;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Scanner;
 
 @Service
@@ -55,4 +56,18 @@ public class LivrosService {
         return repository.findByTituloIgnoreCase(livroBusca.getTitulo())
                 .orElseGet(() -> repository.save(livroBusca));
     }
+
+    public void listarLivroBanco () {
+        List<Livros> livrosBanco = repository.findAll();
+        livrosBanco.forEach(System.out::println);
+    }
+
+    public void BuscarLivroNome (String nome) {
+        Optional livro = repository.findByTituloIgnoreCase(nome);
+
+        if (livro.isPresent()){
+            var livroPesqiosa = livro.get();
+        }
+    }
+
 }
