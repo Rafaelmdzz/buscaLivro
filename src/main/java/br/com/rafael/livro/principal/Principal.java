@@ -42,7 +42,7 @@ public class Principal {
             System.out.printf("""
                     Oque gostaria de fazer?
                     1- Fazer Pesquisa
-                    2- Ver livros guardados
+                    2- Ver Livros e Autores guardados
                     3- Sair
                     """);
             escolha = scanner.nextInt();
@@ -108,15 +108,40 @@ public class Principal {
                     case 2:
 
                         System.out.println("""
+                                1- Verificar livros
+                                2- verificar Autores 
+                                """);
+                        int autorOuLivro = scanner.nextInt();
+                        System.out.println("""
                                 1- Pesquisar por nome
                                 2- Listar todos
                                 """);
-                        int decisao = scanner.nextInt();
-                        if (decisao == 1){
-                            System.out.print("Digite o nome do livro: ");
-                            var nomeDoLivro = scanner.nextLine();
 
+                        int decisao = scanner.nextInt();
+                        if (autorOuLivro == 1){
+                            if (decisao == 1){
+                                System.out.print("Digite o nome do livro: ");
+                                var nomeDoLivro = scanner.nextLine();
+                                nomeDoLivro = scanner.nextLine();
+                                livrosService.BuscarLivroNome(nomeDoLivro);
+                            } else if ( decisao == 2) {
+                                livrosService.listarLivroBanco();
+                            } else {
+                                System.out.println("opção digitada não encontrada");
+                            }
+                        } else if (autorOuLivro == 2) {
+                            if (decisao == 1){
+                                System.out.print("Qual o nome do Autor: ");
+                                var nomeDoAutor = scanner.nextLine();
+                                nomeDoAutor = scanner.nextLine();
+                                autorService.BuscarAutorNome(nomeDoAutor);
+                            } else if (decisao == 2){
+                                autorService.listarAutorBanco();
+                            } else {
+                                System.out.println("opção digitada não encontrada");
+                            }
                         }
+
 
 //                        List<Livros> livrosSalvos = livroRepositorio.findAll();
 //                        livrosSalvos.forEach(System.out::println);

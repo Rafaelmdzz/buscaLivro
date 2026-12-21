@@ -22,7 +22,7 @@ public class Livros {
     private String id_api;
     private String titulo;
     private String editora;
-    @ManyToMany
+    @ManyToMany (fetch = FetchType.EAGER)
     @JoinTable(
             name = "livros_autores",
             joinColumns = @JoinColumn(name = "livro_id"),

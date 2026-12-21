@@ -63,10 +63,25 @@ public class LivrosService {
     }
 
     public void BuscarLivroNome (String nome) {
-        Optional livro = repository.findByTituloIgnoreCase(nome);
+        Scanner scanner = new Scanner(System.in);
+        Optional livro = repository.findByTituloContainingIgnoreCase(nome);
 
         if (livro.isPresent()){
-            var livroPesqiosa = livro.get();
+            var livroPesquisa = livro.get();
+            System.out.println("Livro encontado no banco!");
+            System.out.println(livroPesquisa);
+        } else {
+            System.out.println("""
+                    Livro não presente no banco de dados :(
+                    
+                    Gostaria de pesquisar o livro para inserir na sua lista no banco?
+                    1- Sim
+                    2- Não
+                    """);
+            int pesquisarOuNao = scanner.nextInt();
+            if (pesquisarOuNao == 1){
+                buscaListaLivro(nome);
+            }
         }
     }
 

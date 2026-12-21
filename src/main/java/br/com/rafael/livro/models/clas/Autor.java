@@ -27,6 +27,14 @@ public class Autor {
     public Autor(String nome, AutorDTO autor) {
         this.nome = nome;
     }
+
+    @Override
+    public String toString() {
+        return "Autor{" +
+                "id=" + id +
+                ", nome='" + nome + '\'' +
+                '}';
+    }
 }
 //        this.livrosAutor = autor.livros()
 //                .stream()
