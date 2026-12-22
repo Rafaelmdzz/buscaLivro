@@ -1,5 +1,6 @@
 package br.com.rafael.livro.models.clas;
 
+import br.com.rafael.livro.models.Genero;
 import br.com.rafael.livro.models.records.AutorDTO;
 import br.com.rafael.livro.models.records.LivrosDTO;
 import br.com.rafael.livro.repository.AutorRepository;
@@ -33,7 +34,7 @@ public class Livros {
     private String descricao;
     private Integer paginas;
     @ElementCollection(fetch = FetchType.EAGER)
-    private List<String> genero;
+    private List<Genero> genero;
     private String capa;
 
     public Long getId_banco() {return id_banco;}
@@ -64,7 +65,7 @@ public class Livros {
         return paginas;
     }
 
-    public List<String> getGenero() {
+    public List<Genero> getGenero() {
         return genero;
     }
 
@@ -80,7 +81,7 @@ public class Livros {
         this.lancamento = livrosDTO.volumeInfo().lancamento();
         this.descricao = livrosDTO.volumeInfo().descricao();
         this.paginas = livrosDTO.volumeInfo().paginas();
-        this.genero = livrosDTO.volumeInfo().genero();
+        this.genero = Genero.fromGoogleBooks(livrosDTO.volumeInfo().genero());
         this.capa = livrosDTO.volumeInfo().capa().urlCapa();
     }
 
