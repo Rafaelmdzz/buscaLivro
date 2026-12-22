@@ -1,5 +1,6 @@
 package br.com.rafael.livro.principal;
 
+import br.com.rafael.livro.models.Genero;
 import br.com.rafael.livro.models.clas.Autor;
 import br.com.rafael.livro.models.clas.Livros;
 import br.com.rafael.livro.models.records.AutorDTO;
@@ -42,7 +43,7 @@ public class Principal {
             System.out.printf("""
                     Oque gostaria de fazer?
                     1- Fazer Pesquisa
-                    2- Ver Livros e Autores guardados
+                    2- Ver Livros / Autores guardados
                     3- Sair
                     """);
             escolha = scanner.nextInt();
@@ -115,20 +116,51 @@ public class Principal {
                         System.out.println("""
                                 1- Pesquisar por nome
                                 2- Listar todos
+                                3- Ver maiores livros
+                                4- Quantidade maxima de paginas
+                                5- Filtrar por genero
+                                6- Filtrar por editora
                                 """);
 
                         int decisao = scanner.nextInt();
+
                         if (autorOuLivro == 1){
-                            if (decisao == 1){
-                                System.out.print("Digite o nome do livro: ");
-                                var nomeDoLivro = scanner.nextLine();
-                                nomeDoLivro = scanner.nextLine();
-                                livrosService.BuscarLivroNome(nomeDoLivro);
-                            } else if ( decisao == 2) {
-                                livrosService.listarLivroBanco();
-                            } else {
-                                System.out.println("opção digitada não encontrada");
+                            switch (decisao){
+                                case 1:
+                                    System.out.print("Qual o nome do livro: ");
+                                    var nomeDoLivro = scanner.nextLine();
+                                    nomeDoLivro = scanner.nextLine();
+                                    livrosService.BuscarLivroNome(nomeDoLivro);
+                                    break;
+                                case 2:
+                                    List<Livros> livrosBanco = livrosService.listarLivroBanco();
+                                    livrosBanco.forEach(System.out::println);
+                                    break;
+                                case 3:
+                                    List<Livros> livrosPagina = livrosService.BuscarLivroPaginas();
+                                    livrosPagina.forEach(System.out::println);
+                                    break;
+                                case 4:
+                                    System.out.print("Qual a quantidade maxima de paginas: ");
+                                    int numeroMaxPag = scanner.nextInt();
+                                    List<Livros> livrosFiltradosPagina = livrosService.FiltrarPorMaxPag(numeroMaxPag);
+                                    livrosFiltradosPagina.forEach(System.out::println);
+                                    break;
+                                case 5:
+                                    System.out.print("Digite a genero do livro: ");
+                                    var genPesquisa = scanner.nextLine();
+                                    genPesquisa = scanner.nextLine();
+                                    Genero genero = Genero.fromPesquisa(genPesquisa);
+                                    List<Livros> livrosGenero = livrosService.FiltrarPorGenero(genero);
+                                    break;
+                                case 6:
+                                    System.out.print("Qual a editora: ");
+                                    String editora = scanner.nextLine();
+                                    List<Livros> livrosFiltradosEditora = livrosService.FiltrarLivrosPorEditora(editora);
+                                    livrosFiltradosEditora.forEach(System.out::println);
                             }
+
+
                         } else if (autorOuLivro == 2) {
                             if (decisao == 1){
                                 System.out.print("Qual o nome do Autor: ");

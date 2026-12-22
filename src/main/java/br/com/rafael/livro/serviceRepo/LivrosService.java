@@ -1,4 +1,5 @@
 package br.com.rafael.livro.serviceRepo;
+import br.com.rafael.livro.models.Genero;
 import br.com.rafael.livro.models.clas.Livros;
 import br.com.rafael.livro.repository.LivroRepository;
 import br.com.rafael.livro.models.records.LivrosDTO;
@@ -57,9 +58,9 @@ public class LivrosService {
                 .orElseGet(() -> repository.save(livroBusca));
     }
 
-    public void listarLivroBanco () {
+    public List<Livros> listarLivroBanco () {
         List<Livros> livrosBanco = repository.findAll();
-        livrosBanco.forEach(System.out::println);
+        return livrosBanco;
     }
 
     public void BuscarLivroNome (String nome) {
@@ -83,6 +84,26 @@ public class LivrosService {
                 buscaListaLivro(nome);
             }
         }
+    }
+
+    public List<Livros> BuscarLivroPaginas (){
+        List<Livros> maioresLivros = repository.findTop5ByOrderByPaginasDesc();
+        return maioresLivros;
+    }
+
+    public List<Livros> FiltrarPorGenero(Genero genero) {
+        List<Livros> livrosPorGenero = repository.findByGeneroIgnoreCase(genero);
+        return livrosPorGenero;
+    }
+
+    public List<Livros> FiltrarPorMaxPag(int paginas){
+        List<Livros> livrosFiltrados = repository.findByPaginasGreaterThanEqual(paginas);
+        return livrosFiltrados;
+    }
+
+    public List<Livros> FiltrarLivrosPorEditora (String editora){
+        List<Livros> livrosFiltradosEditora = repository.findByEditoraIgnoreCase(editora);
+        return livrosFiltradosEditora;
     }
 
 }
