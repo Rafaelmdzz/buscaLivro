@@ -152,10 +152,12 @@ public class Principal {
                                     genPesquisa = scanner.nextLine();
                                     Genero genero = Genero.fromPesquisa(genPesquisa);
                                     List<Livros> livrosGenero = livrosService.FiltrarPorGenero(genero);
+                                    livrosGenero.forEach(System.out::println);
                                     break;
                                 case 6:
                                     System.out.print("Qual a editora: ");
                                     String editora = scanner.nextLine();
+                                    editora = scanner.nextLine();
                                     List<Livros> livrosFiltradosEditora = livrosService.FiltrarLivrosPorEditora(editora);
                                     livrosFiltradosEditora.forEach(System.out::println);
                             }

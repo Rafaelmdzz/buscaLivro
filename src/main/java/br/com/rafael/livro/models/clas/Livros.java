@@ -33,9 +33,8 @@ public class Livros {
     @Column(columnDefinition = "TEXT")
     private String descricao;
     private Integer paginas;
-    @ElementCollection(fetch = FetchType.EAGER)
     @Enumerated(EnumType.STRING)
-    private List<Genero> genero;
+    private Genero genero;
     private String capa;
 
     public Long getId_banco() {return id_banco;}
@@ -66,7 +65,7 @@ public class Livros {
         return paginas;
     }
 
-    public List<Genero> getGenero() {
+    public Genero getGenero() {
         return genero;
     }
 

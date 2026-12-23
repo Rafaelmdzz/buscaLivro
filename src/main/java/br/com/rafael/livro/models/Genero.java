@@ -26,11 +26,12 @@ public enum Genero {
         this.generoOmdb = generoOmdb;
         this.generoPesquisa = generoPesquisa;
     }
-    public static List<Genero> fromGoogleBooks(List<String> generos) {
+    public static Genero fromGoogleBooks(List<String> generos) {
         return generos.stream()
                 .map(String::trim)
                 .map(Genero::fromImdb)
-                .toList();
+                .findFirst()
+                .orElse(null);
     }
 
     public static Genero fromImdb(String text) {
