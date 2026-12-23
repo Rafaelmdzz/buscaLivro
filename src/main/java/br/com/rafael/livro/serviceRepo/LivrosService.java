@@ -92,7 +92,7 @@ public class LivrosService {
     }
 
     public List<Livros> FiltrarPorGenero(Genero genero) {
-        List<Livros> livrosPorGenero = repository.findByGeneroIgnoreCase(genero);
+        List<Livros> livrosPorGenero = repository.findByGenero(genero);
         return livrosPorGenero;
     }
 

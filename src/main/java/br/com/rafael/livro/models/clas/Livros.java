@@ -33,6 +33,7 @@ public class Livros {
     @Column(columnDefinition = "TEXT")
     private String descricao;
     private Integer paginas;
+    @ElementCollection(fetch = FetchType.EAGER)
     @Enumerated(EnumType.STRING)
     private List<Genero> genero;
     private String capa;
